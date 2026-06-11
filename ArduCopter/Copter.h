@@ -983,6 +983,9 @@ private:
 #if MODE_LOITER_ENABLED == ENABLED
     ModeLoiter mode_loiter;
 #endif
+
+    ModeCustomFollow mode_custom_follow; //CUSTOM LOITER
+
 #if MODE_POSHOLD_ENABLED == ENABLED
     ModePosHold mode_poshold;
 #endif

@@ -39,7 +39,7 @@ public:
         AUTOROTATE =   26,  // Autonomous autorotation
         AUTO_RTL =     27,  // Auto RTL, this is not a true mode, AUTO will report as this mode if entered to perform a DO_LAND_START Landing sequence
         TURTLE =       28,  // Flip over after crash
-
+        CUSTOM_FOLLOW = 100,  // custom follow 모드
         // Mode number 127 reserved for the "drone show mode" in the Skybrush
         // fork at https://github.com/skybrush-io/ardupilot
     };
@@ -1209,6 +1209,21 @@ private:
 
 };
 
+//Loiter를 이용한 커스텀 팔로우 모드 생성
+class ModeCustomFollow : public ModeLoiter {
+
+public:
+    Number mode_number() const override { return Number::CUSTOM_FOLLOW; }
+    const char *name() const override { return "CUST_FOL"; }
+    const char *name4() const override { return "CFOL"; }
+
+    bool init(bool ignore_checks) override;
+    void run() override;
+
+protected:
+
+private:
+};
 
 class ModePosHold : public Mode {
 
