@@ -33,6 +33,7 @@ function bind_add_param(name, idx, default_value)
    return bind_param(PARAM_TABLE_PREFIX .. name)
 end
 
+//파라미터 정의 후 기존 파라미터와 바인딩
 -- setup SHIP specific parameters
 assert(param:add_table(PARAM_TABLE_KEY, PARAM_TABLE_PREFIX, 3), 'could not add param table')
 --[[
@@ -42,7 +43,7 @@ assert(param:add_table(PARAM_TABLE_KEY, PARAM_TABLE_PREFIX, 3), 'could not add p
   // @Values: 0:Disabled,1:Enabled
   // @User: Standard
 --]]
-SHIP_ENABLE     = bind_add_param('ENABLE', 1, 0)
+SHIP_ENABLE     = bind_add_param('ENABLE', 1, 0)  
 
 --[[
   // @Param: SHIP_LAND_ANGLE
@@ -80,7 +81,7 @@ FOLL_OFS_Z      = bind_param("FOLL_OFS_Z")
 local auth_id = arming:get_aux_auth_id()
 arming:set_aux_auth_failed(auth_id, "Ship: no beacon")
 
--- current target
+-- current target //배의 상태 정보
 local target_pos = Location()
 local current_pos = Location()
 local target_velocity = Vector3f()
@@ -259,7 +260,7 @@ end
 --[[
    check if we have reached the tangent to the landing location
 --]]
-function check_approach_tangent()
+function check_approach_tangent()  //선회궤도의 접선
    local distance = current_pos:get_distance(target_pos)
    local holdoff_dist = get_holdoff_distance()
    if landing_stage == STAGE_HOLDOFF and throttle_pos <= THROTTLE_MID and distance < 4*holdoff_dist then
@@ -279,14 +280,14 @@ function check_approach_tangent()
       local error1 = math.abs(wrap_180(target_bearing_deg - ground_bearing_deg))
       local error2 = math.abs(wrap_180(ground_bearing_deg - (target_heading + SHIP_LAND_ANGLE:get())))
       logger.write('SLND','TBrg,GBrg,Dist,HDist,Err1,Err2','ffffff',target_bearing_deg, ground_bearing_deg, distance, holdoff_dist, error1, error2)
-      if (error1 < margin and
-          distance < 2.5*holdoff_dist and
-          distance > 0.7*holdoff_dist and
-          error2 < 2*margin) then
+      if (error1 < margin and  //비행체의 기수가 배 방향
+          distance < 2.5*holdoff_dist and  //남은 거리가 너무 멀지 않고
+          distance > 0.7*holdoff_dist and  //너무 가깝지도 않고
+          error2 < 2*margin) then //접근각도 맞을때
          -- we are on the tangent, switch to QRTL
          gcs:send_text(0, "Starting approach")
          landing_stage = STAGE_APPROACH
-         vehicle:set_mode(MODE_QRTL)
+         vehicle:set_mode(MODE_QRTL) //천이 시점
       end
    end
 end
@@ -414,7 +415,7 @@ function update()
 
    ahrs:set_home(target_pos)
 
-   local next_WP = vehicle:get_target_location()
+   local next_WP = vehicle:get_target_location()  //비콘에서 target 점 가져옴
    if not next_WP then
       -- not in a flight mode with a target location
       return
