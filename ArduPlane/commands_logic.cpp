@@ -671,9 +671,10 @@ bool Plane::verify_nav_wp(const AP_Mission::Mission_Command& cmd)
 
     float acceptance_distance_m = 0; // default to: if overflown - let it fly up to the point
     if (cmd_acceptance_distance > 0) {
-        // allow user to override acceptance radius
+        // Acc radius: WP별 직접 지정한 도달 반경 (지정 시 그대로 사용)
         acceptance_distance_m = cmd_acceptance_distance;
     } else if (cmd_passby == 0) {
+        // Acc=0 이면 WP_RADIUS 를 기준으로 L1 이 자연스러운 선회 거리(turn_distance)를 계산
         acceptance_distance_m = nav_controller->turn_distance(get_wp_radius(), auto_state.next_turn_angle);
     }
     const float wp_dist = current_loc.get_distance(flex_next_WP_loc);

@@ -114,6 +114,8 @@ int32_t AP_L1_Control::target_bearing_cd(void) const
 float AP_L1_Control::turn_distance(float wp_radius) const
 {
     wp_radius *= sq(_ahrs.get_EAS2TAS());
+    // WP_RADIUS(기준값)와 L1_dist(NAVL1_PERIOD·DAMPING·속도로 산출한 자연 선회거리) 중
+    // 작은 값 = 실제 선회 시작(=도달 인정) 거리. WP_RADIUS 는 그 상한 역할.
     return MIN(wp_radius, _L1_dist);
 }
 
@@ -240,7 +242,7 @@ void AP_L1_Control::update_waypoint(const Location &prev_WP, const Location &nex
     // Calculate time varying control parameters
     // Calculate the L1 length required for specified period
     // 0.3183099 = 1/1/pipi
-    _L1_dist = MAX(0.3183099f * _L1_damping * _L1_period * groundSpeed, dist_min);
+    _L1_dist = MAX(0.3183099f * _L1_damping * _L1_period * groundSpeed, dist_min); //임무경로에서 선회할 지점 계산
 
     // Calculate the NE position of WP B relative to WP A
     Vector2f AB = prev_WP.get_distance_NE(next_WP);
