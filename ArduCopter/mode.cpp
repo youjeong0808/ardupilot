@@ -62,7 +62,7 @@ Mode *Copter::mode_from_mode_num(const Mode::Number mode)
             ret = &mode_loiter;
             break;
 #endif
-
+//CUSTOM
         case Mode::Number::CUSTOM_FOLLOW:
             ret = &mode_custom_follow;
             break;
@@ -364,6 +364,7 @@ bool Copter::set_mode(const uint8_t new_mode, const ModeReason reason)
 
 // update_flight_mode - calls the appropriate attitude controllers based on flight mode
 // called at 100hz or more
+//현재 모드의 run함수를 호출
 void Copter::update_flight_mode()
 {
     surface_tracking.invalidate_for_logging();  // invalidate surface tracking alt, flight mode will set to true if used

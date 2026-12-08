@@ -212,6 +212,7 @@ public:
     friend class ModeFlip;
     friend class ModeFlowHold;
     friend class ModeFollow;
+    friend class ModeCustomFollow;
     friend class ModeGuided;
     friend class ModeLand;
     friend class ModeLoiter;

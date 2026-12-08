@@ -409,6 +409,7 @@ float AC_PosControl::pos_offset_z_scaler(float pos_offset_z, float pos_offset_z_
 ///     This function only needs to be called if using the kinematic shaping.
 ///     This can be done at any time as changes in these parameters are handled smoothly
 ///     by the kinematic shaping.
+//Parameter set
 void AC_PosControl::set_max_speed_accel_xy(float speed_cms, float accel_cmss)
 {
     _vel_max_xy_cms = speed_cms;

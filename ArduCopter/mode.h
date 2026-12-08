@@ -957,7 +957,6 @@ private:
 };
 #endif // MODE_FLOWHOLD_ENABLED
 
-
 class ModeGuided : public Mode {
 
 public:
@@ -1124,6 +1123,36 @@ private:
 };
 
 
+//Guided를 이용한 커스텀 팔로우 모드 생성
+class ModeCustomFollow : public ModeGuided {
+
+public:
+    // inherit constructor
+    using ModeGuided::Mode;
+    Number mode_number() const override { return Number::CUSTOM_FOLLOW; }
+
+    bool init(bool ignore_checks) override;
+    void exit() override;
+    void run() override;
+
+    bool requires_GPS() const override { return true; }
+    bool has_manual_throttle() const override { return false; }
+    bool allows_arming(AP_Arming::Method method) const override { return false; }
+    bool is_autopilot() const override { return true; }
+
+protected:
+    const char *name() const override { return "CUST_FOL"; }
+    const char *name4() const override { return "CFOL"; }
+
+    bool get_wp(Location &loc) const override;
+    uint32_t wp_distance() const override;
+    int32_t wp_bearing() const override;
+
+    uint32_t last_log_ms;   // 마지막 desired velocity 로깅 시각
+private:
+};
+
+
 class ModeLand : public Mode {
 
 public:
@@ -1207,22 +1236,6 @@ private:
     bool _precision_loiter_active; // true if user has switched on prec loiter
 #endif
 
-};
-
-//Loiter를 이용한 커스텀 팔로우 모드 생성
-class ModeCustomFollow : public ModeLoiter {
-
-public:
-    Number mode_number() const override { return Number::CUSTOM_FOLLOW; }
-    const char *name() const override { return "CUST_FOL"; }
-    const char *name4() const override { return "CFOL"; }
-
-    bool init(bool ignore_checks) override;
-    void run() override;
-
-protected:
-
-private:
 };
 
 class ModePosHold : public Mode {
